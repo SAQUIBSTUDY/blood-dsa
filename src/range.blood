@@ -102,7 +102,7 @@ test "property: prefix_sum matches naive summation on all valid subarrays" (seed
     let n: u64 = random.pick(30u64) + 1u64
     let arr: Vec<i64> = []
     for _ in 0u64..n {
-        arr.push((random.pick(200u64) as i64) - 100)
+        arr.push(random.pick(200u64).to_i64() - 100)
     }
 
     let ps = build_prefix_sum(arr.as_slice())
