@@ -59,8 +59,9 @@ pub fn pop(mut h: MinHeap) -> Option<i64> {
     .Some(min_val)
 }
 
-fn sift_down(mut h: MinHeap, mut idx: u64) {
+fn sift_down(mut h: MinHeap, start_idx: u64) {
     let n: u64 = h.data.len()
+    let idx: u64 = start_idx
     while true {
         let left: u64 = 2u64 * idx + 1u64
         let right: u64 = 2u64 * idx + 2u64
