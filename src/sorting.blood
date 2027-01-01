@@ -126,7 +126,7 @@ test "merge_sort and quick_sort handle edge cases and duplicates" {
     assert ms == [1, 1, 2, 3, 4, 5]
 
     let qs: Vec<i64> = [4, 2, 4, 1, 4, 3, 2]
-    quick_sort(mut qs.as_mut_slice())
+    quick_sort(mut qs[0u64..qs.len()])
     assert qs == [1, 2, 2, 3, 4, 4, 4]
 }
 
@@ -140,11 +140,12 @@ test "property: merge_sort and quick_sort produce identical sorted results" (see
         b.push(val)
     }
 
-    let sorted_a: Vec<i64> = merge_sort(a.as_slice())
-    quick_sort(mut b.as_mut_slice())
+    let sorted_a: Vec<i64> = merge_sort(a[0u64..a.len()])
+    quick_sort(mut b[0u64..b.len()])
 
     assert sorted_a.len() == b.len()
-    assert is_sorted(sorted_a.as_slice())
+    assert is_sorted(sorted_a[0u64..sorted_a.len()])
     assert sorted_a == b
 }
+
 
