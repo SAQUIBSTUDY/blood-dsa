@@ -1,0 +1,80 @@
+namespace dsa.segtree
+
+pub struct SegTree {
+    tree: Vec<i64>,
+    n: u64,
+}
+
+/// Builds an iterative sum Segment Tree from `arr` in O(n) time.
+pub fn build_seg_tree(arr: [i64]) -> SegTree {
+    let n: u64 = arr.len()
+    let mut tree: Vec<i64> = []
+    for _ in 0u64..(2u64 * n) {
+        tree.push(0)
+    }
+    for i in 0u64..n {
+        tree[n + i] = arr[i]
+    }
+    if n > 1u64 {
+        let mut i: u64 = n - 1u64
+        while i >= 1u64 {
+            tree[i] = tree[2u64 * i] + tree[2u64 * i + 1u64]
+            if i == 1u64 {
+                break
+            }
+            i -= 1u64
+        }
+    }
+    SegTree { tree, n }
+}
+
+/// Sets element at `idx` to `val` in O(log n) time. Returns `false` if out of bounds.
+pub fn update(mut st: SegTree, idx: u64, val: i64) -> bool {
+    if idx >= st.n {
+        return false
+    }
+    let mut pos: u64 = idx + st.n
+    st.tree[pos] = val
+    while pos > 1u64 {
+        pos /= 2u64
+        st.tree[pos] = st.tree[2u64 * pos] + st.tree[2u64 * pos + 1u64]
+    }
+    true
+}
+
+/// Queries sum on half-open interval `[left, right)` in O(log n) time.
+pub fn query(st: SegTree, left: u64, right: u64) -> Option<i64> {
+    if left > right || right > st.n {
+        return None
+    }
+    let mut res: i64 = 0
+    let mut l: u64 = left + st.n
+    let mut r: u64 = right + st.n
+
+    while l < r {
+        if (l & 1u64) == 1u64 {
+            res += st.tree[l]
+            l += 1u64
+        }
+        if (r & 1u64) == 1u64 {
+            r -= 1u64
+            res += st.tree[r]
+        }
+        l /= 2u64
+        r /= 2u64
+    }
+    Some(res)
+}
+
+test "segtree builds, updates, and queries ranges accurately" {
+    let mut st = build_seg_tree([2, 4, 6, 8, 10])
+    assert query(st, 0u64, 5u64) == Some(30)
+    assert query(st, 1u64, 4u64) == Some(18)
+    assert query(st, 2u64, 2u64) == Some(0)
+    assert query(st, 3u64, 6u64) == None
+
+    assert update(mut st, 2u64, 16) == true
+    assert query(st, 0u64, 5u64) == Some(40)
+    assert query(st, 1u64, 4u64) == Some(28)
+    assert update(mut st, 5u64, 99) == false
+}
