@@ -8,8 +8,8 @@ pub struct Dsu {
 
 /// Initializes a Disjoint Set Union with `n` isolated elements `0..n`.
 pub fn new_dsu(n: u64) -> Dsu {
-    let mut parent: Vec<u64> = []
-    let mut size: Vec<u64> = []
+    let parent: Vec<u64> = []
+    let size: Vec<u64> = []
     for i in 0u64..n {
         parent.push(i)
         size.push(1u64)
@@ -43,11 +43,11 @@ pub fn try_find(mut d: Dsu, mut x: u64) -> Option<u64> {
 /// Merges the sets containing `a` and `b` using union-by-size.
 /// Returns `Some(true)` if merged, `Some(false)` if already connected, or `None` if out of bounds.
 pub fn try_union(mut d: Dsu, a: u64, b: u64) -> Option<bool> {
-    let mut root_a: u64 = match try_find(mut d, a) {
+    let root_a: u64 = match try_find(mut d, a) {
         .Some(r) => r,
         .None => return None,
     }
-    let mut root_b: u64 = match try_find(mut d, b) {
+    let root_b: u64 = match try_find(mut d, b) {
         .Some(r) => r,
         .None => return None,
     }
@@ -85,7 +85,7 @@ pub fn component_size(mut d: Dsu, x: u64) -> Option<u64> {
 }
 
 test "dsu tracks connected components, sizes, and out-of-bounds indices" {
-    let mut d = new_dsu(5u64)
+    let d = new_dsu(5u64)
     assert len(d) == 5u64
     assert count_components(d) == 5u64
     assert component_size(mut d, 0u64) == Some(1u64)
@@ -107,7 +107,7 @@ test "dsu tracks connected components, sizes, and out-of-bounds indices" {
 
 test "property: random unions preserve component count and total size invariants" (seed: u64, mut random: std.Tape) {
     let n: u64 = random.pick(25u64) + 1u64
-    let mut d = new_dsu(n)
+    let d = new_dsu(n)
     let ops: u64 = random.pick(40u64)
 
     for _ in 0u64..ops {
