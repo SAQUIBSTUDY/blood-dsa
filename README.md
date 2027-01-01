@@ -11,8 +11,10 @@ Verified, property-tested data structures and algorithms library for the [Blood]
 - [x] **Searching:** Binary Search, Lower Bound, Upper Bound (`src/search.blood`)
 - [x] **Sorting:** Single-Buffer Merge Sort, 3-Way Quick Sort (`src/sorting.blood`)
 - [x] **Range Queries:** 1D Prefix Sums, Difference Array (`src/range.blood`)
-- [x] **Graphs:** Bounds-Safe Disjoint Set Union / Union-Find (`src/dsu.blood`)
-- [ ] **Heaps & Trees:** Binary Heap, Fenwick Tree, Segment Tree, Dijkstra
+- [x] **Disjoint Sets:** Bounds-Safe Union-Find (`src/dsu.blood`)
+- [x] **Heaps & Trees:** Binary Min-Heap (`src/heap.blood`), Fenwick Tree (`src/fenwick.blood`), Segment Tree (`src/segtree.blood`)
+- [x] **Graphs:** Weighted Adjacency List & Dijkstra (`src/graph.blood`)
+
 
 ## License
 MIT
