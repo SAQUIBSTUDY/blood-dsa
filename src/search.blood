@@ -3,8 +3,8 @@ namespace dsa.search
 /// Searches a sorted slice `arr` for `target`.
 /// Returns `Some(index)` if found, or `None` if absent.
 pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
-    let mut low: u64 = 0
-    let mut high: u64 = arr.len()
+    let low: u64 = 0
+    let high: u64 = arr.len()
 
     while low < high {
         let mid: u64 = low + (high - low) / 2
@@ -24,8 +24,8 @@ pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
 
 /// Returns the smallest index `i` such that `arr[i] >= target` (or `arr.len()` if none).
 pub fn lower_bound(arr: [i64], target: i64) -> u64 {
-    let mut low: u64 = 0
-    let mut high: u64 = arr.len()
+    let low: u64 = 0
+    let high: u64 = arr.len()
 
     while low < high {
         let mid: u64 = low + (high - low) / 2
@@ -41,8 +41,8 @@ pub fn lower_bound(arr: [i64], target: i64) -> u64 {
 
 /// Returns the smallest index `i` such that `arr[i] > target` (or `arr.len()` if none).
 pub fn upper_bound(arr: [i64], target: i64) -> u64 {
-    let mut low: u64 = 0
-    let mut high: u64 = arr.len()
+    let low: u64 = 0
+    let high: u64 = arr.len()
 
     while low < high {
         let mid: u64 = low + (high - low) / 2
@@ -77,8 +77,8 @@ test "lower_bound and upper_bound handle duplicates" {
 
 test "property: lower_bound is always <= upper_bound" (seed: u64, mut random: std.Tape) {
     let n = random.pick(50)
-    let mut arr: Vec<i64> = []
-    let mut cur: i64 = 0
+    let arr: Vec<i64> = []
+    let cur: i64 = 0
     for _ in 0..n {
         cur = cur + (random.pick(5) as i64)
         arr.push(cur)
@@ -86,3 +86,4 @@ test "property: lower_bound is always <= upper_bound" (seed: u64, mut random: st
     let target: i64 = random.pick(100) as i64
     assert lower_bound(arr, target) <= upper_bound(arr, target)
 }
+
