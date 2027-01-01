@@ -19,12 +19,12 @@ pub fn is_empty(h: MinHeap) -> bool {
     h.data.len() == 0u64
 }
 
-/// Returns the smallest element without removing it, or `None` if empty.
+/// Returns the smallest element without removing it, or `.None` if empty.
 pub fn peek(h: MinHeap) -> Option<i64> {
     if h.data.len() == 0u64 {
-        return None
+        return .None
     }
-    Some(h.data[0u64])
+    .Some(h.data[0u64])
 }
 
 /// Inserts `val` into the min-heap in O(log n) time.
@@ -44,11 +44,11 @@ pub fn push(mut h: MinHeap, val: i64) {
     }
 }
 
-/// Removes and returns the smallest element in O(log n) time, or `None` if empty.
+/// Removes and returns the smallest element in O(log n) time, or `.None` if empty.
 pub fn pop(mut h: MinHeap) -> Option<i64> {
     let n: u64 = h.data.len()
     if n == 0u64 {
-        return None
+        return .None
     }
     let min_val: i64 = h.data[0u64]
     let last: i64 = h.data.pop() ?? min_val
@@ -56,7 +56,7 @@ pub fn pop(mut h: MinHeap) -> Option<i64> {
         h.data[0u64] = last
         sift_down(mut h, 0u64)
     }
-    Some(min_val)
+    .Some(min_val)
 }
 
 fn sift_down(mut h: MinHeap, mut idx: u64) {
@@ -86,27 +86,27 @@ fn sift_down(mut h: MinHeap, mut idx: u64) {
 test "min_heap pushes and pops elements in ascending order" {
     let h = new_min_heap()
     assert is_empty(h)
-    assert pop(mut h) == None
+    assert pop(mut h) == .None
 
     push(mut h, 30)
     push(mut h, 10)
     push(mut h, 20)
     push(mut h, 5)
     assert len(h) == 4u64
-    assert peek(h) == Some(5)
+    assert peek(h) == .Some(5)
 
-    assert pop(mut h) == Some(5)
-    assert pop(mut h) == Some(10)
-    assert pop(mut h) == Some(20)
-    assert pop(mut h) == Some(30)
-    assert pop(mut h) == None
+    assert pop(mut h) == .Some(5)
+    assert pop(mut h) == .Some(10)
+    assert pop(mut h) == .Some(20)
+    assert pop(mut h) == .Some(30)
+    assert pop(mut h) == .None
 }
 
 test "property: popping all items yields non-decreasing order" (seed: u64, mut random: std.Tape) {
     let n: u64 = random.pick(40u64)
     let h = new_min_heap()
     for _ in 0u64..n {
-       push(mut h, random.pick(200u64).to_i64() - 100)
+        push(mut h, random.pick(200u64).to_i64() - 100)
     }
     let prev: i64 = -1000000
     while !is_empty(h) {
