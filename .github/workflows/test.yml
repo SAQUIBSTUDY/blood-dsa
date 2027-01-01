@@ -19,17 +19,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang
 
-      - name: Cache Blood toolchain
-        uses: actions/cache@v4
-        with:
-          path: ~/.blood
-          key: blood-toolchain-${{ runner.os }}-v0.0.30
-
       - name: Install Blood v0.0.30
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          BASE="https://githubusercontent.com"
-          PATH_PART="dev/install.sh"
-          curl -fsSL "$BASE/$PATH_PART" | sh -s -- --version 0.0.30
+          mkdir -p "$HOME/.blood/bin"
+          gh release download v0.0.30 -R anomalyco/blood -p "blood-0.0.30-linux-x86_64.tar.gz" -D /tmp
+          tar -xzf /tmp/blood-0.0.30-linux-x86_64.tar.gz -C "$HOME/.blood/bin"
+          chmod +x "$HOME/.blood/bin/blood"
           echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
 
       - name: Verify Blood version
