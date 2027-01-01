@@ -31,13 +31,13 @@ pub fn count_components(d: Dsu) -> u64 {
 /// Returns `None` if `x >= d.parent.len()`.
 pub fn try_find(mut d: Dsu, mut x: u64) -> Option<u64> {
     if x >= d.parent.len() {
-        return None
+        return .None
     }
     while d.parent[x] != x {
         d.parent[x] = d.parent[d.parent[x]]
         x = d.parent[x]
     }
-    Some(x)
+    .Some(x)
 }
 
 /// Merges the sets containing `a` and `b` using union-by-size.
@@ -45,14 +45,14 @@ pub fn try_find(mut d: Dsu, mut x: u64) -> Option<u64> {
 pub fn try_union(mut d: Dsu, a: u64, b: u64) -> Option<bool> {
     let root_a: u64 = match try_find(mut d, a) {
         .Some(r) => r,
-        .None => return None,
+        .None => return .None,
     }
     let root_b: u64 = match try_find(mut d, b) {
         .Some(r) => r,
-        .None => return None,
+        .None => return .None,
     }
     if root_a == root_b {
-        return Some(false)
+        return .Some(false)
     }
     if d.size[root_a] < d.size[root_b] {
         let tmp: u64 = root_a
@@ -62,7 +62,7 @@ pub fn try_union(mut d: Dsu, a: u64, b: u64) -> Option<bool> {
     d.parent[root_b] = root_a
     d.size[root_a] += d.size[root_b]
     d.components -= 1u64
-    Some(true)
+    .Some(true)
 }
 
 /// Returns `true` if `a` and `b` are in bounds and belong to the same connected component.
@@ -79,8 +79,8 @@ pub fn connected(mut d: Dsu, a: u64, b: u64) -> bool {
 /// Returns the number of nodes in the component containing `x`, or `None` if out of bounds.
 pub fn component_size(mut d: Dsu, x: u64) -> Option<u64> {
     match try_find(mut d, x) {
-        .Some(root) => Some(d.size[root]),
-        .None => None,
+        .Some(root) => .Some(d.size[root]),
+        .None => .None,
     }
 }
 
@@ -88,20 +88,20 @@ test "dsu tracks connected components, sizes, and out-of-bounds indices" {
     let d = new_dsu(5u64)
     assert len(d) == 5u64
     assert count_components(d) == 5u64
-    assert component_size(mut d, 0u64) == Some(1u64)
+    assert component_size(mut d, 0u64) == .Some(1u64)
 
-    assert try_union(mut d, 0u64, 1u64) == Some(true)
-    assert try_union(mut d, 1u64, 2u64) == Some(true)
-    assert try_union(mut d, 0u64, 2u64) == Some(false)
+    assert try_union(mut d, 0u64, 1u64) == .Some(true)
+    assert try_union(mut d, 1u64, 2u64) == .Some(true)
+    assert try_union(mut d, 0u64, 2u64) == .Some(false)
 
     assert count_components(d) == 3u64
-    assert component_size(mut d, 2u64) == Some(3u64)
+    assert component_size(mut d, 2u64) == .Some(3u64)
     assert connected(mut d, 0u64, 2u64) == true
     assert connected(mut d, 0u64, 3u64) == false
 
     // Out-of-bounds safety checks
-    assert try_find(mut d, 5u64) == None
-    assert try_union(mut d, 0u64, 9u64) == None
+    assert try_find(mut d, 5u64) == .None
+    assert try_union(mut d, 0u64, 9u64) == .None
     assert connected(mut d, 0u64, 9u64) == false
 }
 
