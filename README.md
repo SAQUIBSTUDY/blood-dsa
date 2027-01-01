@@ -8,10 +8,11 @@ Verified, property-tested data structures and algorithms library for the [Blood]
 - **Zero External Dependencies:** Pure Blood implementation designed for fast compilation and AI-agent legibility.
 
 ## Modules
-- [x] **Searching:** Binary Search (`src/search.blood`)
-- [ ] **Sorting:** Merge Sort, Quick Sort
-- [ ] **Linear Structures:** Stack, Queue, Deque, Prefix Sums
-- [ ] **Trees & Graphs:** BFS, DFS, Dijkstra, Disjoint Set Union (DSU), Segment Tree
+- [x] **Searching:** Binary Search, Lower Bound, Upper Bound (`src/search.blood`)
+- [x] **Sorting:** Single-Buffer Merge Sort, 3-Way Quick Sort (`src/sorting.blood`)
+- [x] **Range Queries:** 1D Prefix Sums, Difference Array (`src/range.blood`)
+- [x] **Graphs:** Bounds-Safe Disjoint Set Union / Union-Find (`src/dsu.blood`)
+- [ ] **Heaps & Trees:** Binary Heap, Fenwick Tree, Segment Tree, Dijkstra
 
 ## License
 MIT
