@@ -1,0 +1,122 @@
+namespace dsa.range
+
+pub struct PrefixSum {
+    prefix: Vec<i64>,
+}
+
+/// Builds a 1D prefix sum table in O(n) time.
+pub fn build_prefix_sum(arr: [i64]) -> PrefixSum {
+    let mut prefix: Vec<i64> = [0]
+    let mut acc: i64 = 0
+    for x in arr {
+        acc += x
+        prefix.push(acc)
+    }
+    PrefixSum { prefix }
+}
+
+/// Returns the number of elements in the original array.
+pub fn len(ps: PrefixSum) -> u64 {
+    ps.prefix.len() - 1u64
+}
+
+/// Returns the sum of elements in half-open range `[left, right)` in O(1) time.
+/// Returns `None` if indices are out of bounds (`left > right` or `right >= prefix.len()`).
+pub fn range_sum(ps: PrefixSum, left: u64, right: u64) -> Option<i64> {
+    if left > right || right >= ps.prefix.len() {
+        return None
+    }
+    Some(ps.prefix[right] - ps.prefix[left])
+}
+
+/// Difference array supporting O(1) range additions and O(n) materialization.
+pub struct DiffArray {
+    diff: Vec<i64>,
+    size: u64,
+}
+
+/// Initializes a difference array from an initial slice in O(n) time.
+pub fn build_diff_array(arr: [i64]) -> DiffArray {
+    let n: u64 = arr.len()
+    let mut diff: Vec<i64> = []
+    let mut prev: i64 = 0
+    for x in arr {
+        diff.push(x - prev)
+        prev = x
+    }
+    diff.push(0)
+    DiffArray { diff, size: n }
+}
+
+/// Adds `delta` to every element in half-open range `[left, right)` in O(1) time.
+/// Returns `false` if bounds are invalid.
+pub fn range_add(mut da: DiffArray, left: u64, right: u64, delta: i64) -> bool {
+    if left > right || right > da.size {
+        return false
+    }
+    if left < right {
+        da.diff[left] += delta
+        da.diff[right] -= delta
+    }
+    true
+}
+
+/// Reconstructs the updated array in O(n) time.
+pub fn materialize(da: DiffArray) -> Vec<i64> {
+    let mut out: Vec<i64> = []
+    let mut acc: i64 = 0
+    let mut i: u64 = 0u64
+    while i < da.size {
+        acc += da.diff[i]
+        out.push(acc)
+        i += 1u64
+    }
+    out
+}
+
+test "prefix_sum computes O(1) range sums and rejects invalid bounds" {
+    let empty: [i64] = []
+    let ps_empty = build_prefix_sum(empty)
+    assert len(ps_empty) == 0u64
+    assert range_sum(ps_empty, 0u64, 0u64) == Some(0)
+    assert range_sum(ps_empty, 0u64, 1u64) == None
+
+    let ps = build_prefix_sum([10, 20, 30, 40])
+    assert len(ps) == 4u64
+    assert range_sum(ps, 0u64, 4u64) == Some(100)
+    assert range_sum(ps, 1u64, 3u64) == Some(50)
+    assert range_sum(ps, 2u64, 2u64) == Some(0)
+    assert range_sum(ps, 3u64, 1u64) == None
+    assert range_sum(ps, 0u64, 5u64) == None
+}
+
+test "diff_array applies O(1) range updates accurately" {
+    let mut da = build_diff_array([10, 10, 10, 10, 10])
+    assert range_add(mut da, 1u64, 4u64, 5) == true
+    assert range_add(mut da, 0u64, 2u64, -3) == true
+    assert range_add(mut da, 2u64, 6u64, 1) == false
+    assert materialize(da) == [7, 12, 15, 15, 10]
+}
+
+test "property: prefix_sum matches naive summation on all valid subarrays" (seed: u64, mut random: std.Tape) {
+    let n: u64 = random.pick(30u64) + 1u64
+    let mut arr: Vec<i64> = []
+    for _ in 0u64..n {
+        arr.push((random.pick(200u64) as i64) - 100)
+    }
+
+    let ps = build_prefix_sum(arr.as_slice())
+    let a: u64 = random.pick(n + 1u64)
+    let b: u64 = random.pick(n + 1u64)
+    let left: u64 = if a <= b { a } else { b }
+    let right: u64 = if a <= b { b } else { a }
+
+    let mut expected: i64 = 0
+    let mut k: u64 = left
+    while k < right {
+        expected += arr[k]
+        k += 1u64
+    }
+
+    assert range_sum(ps, left, right) == Some(expected)
+}
