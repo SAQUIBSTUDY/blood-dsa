@@ -1,8 +1,8 @@
 namespace dsa.search
 
-/// Searches a sorted `Vec<i64>` for `target`.
+/// Searches a sorted slice `arr` for `target`.
 /// Returns `Some(index)` if found, or `None` if absent.
-pub fn binary_search(arr: Vec<i64>, target: i64) -> Option<u64> {
+pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
     let mut low: u64 = 0
     let mut high: u64 = arr.len()
 
@@ -23,7 +23,7 @@ pub fn binary_search(arr: Vec<i64>, target: i64) -> Option<u64> {
 }
 
 /// Returns the smallest index `i` such that `arr[i] >= target` (or `arr.len()` if none).
-pub fn lower_bound(arr: Vec<i64>, target: i64) -> u64 {
+pub fn lower_bound(arr: [i64], target: i64) -> u64 {
     let mut low: u64 = 0
     let mut high: u64 = arr.len()
 
@@ -40,7 +40,7 @@ pub fn lower_bound(arr: Vec<i64>, target: i64) -> u64 {
 }
 
 /// Returns the smallest index `i` such that `arr[i] > target` (or `arr.len()` if none).
-pub fn upper_bound(arr: Vec<i64>, target: i64) -> u64 {
+pub fn upper_bound(arr: [i64], target: i64) -> u64 {
     let mut low: u64 = 0
     let mut high: u64 = arr.len()
 
@@ -57,10 +57,10 @@ pub fn upper_bound(arr: Vec<i64>, target: i64) -> u64 {
 }
 
 test "binary_search finds elements and handles edge cases" {
-    let empty: Vec<i64> = []
+    let empty: [i64] = []
     assert binary_search(empty, 5) == None
 
-    let nums: Vec<i64> = [10, 20, 30, 40, 50]
+    let nums: [i64] = [10, 20, 30, 40, 50]
     assert binary_search(nums, 10) == Some(0)
     assert binary_search(nums, 30) == Some(2)
     assert binary_search(nums, 50) == Some(4)
@@ -68,7 +68,7 @@ test "binary_search finds elements and handles edge cases" {
 }
 
 test "lower_bound and upper_bound handle duplicates" {
-    let nums: Vec<i64> = [1, 2, 2, 2, 5, 8]
+    let nums: [i64] = [1, 2, 2, 2, 5, 8]
     assert lower_bound(nums, 2) == 1
     assert upper_bound(nums, 2) == 4
     assert lower_bound(nums, 0) == 0
