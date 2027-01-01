@@ -28,20 +28,21 @@ pub fn count_components(d: Dsu) -> u64 {
 }
 
 /// Finds the root representative of `x` with path halving.
-/// Returns `None` if `x >= d.parent.len()`.
-pub fn try_find(mut d: Dsu, mut x: u64) -> Option<u64> {
+/// Returns `.None` if `x >= d.parent.len()`.
+pub fn try_find(mut d: Dsu, x: u64) -> Option<u64> {
     if x >= d.parent.len() {
         return .None
     }
-    while d.parent[x] != x {
-        d.parent[x] = d.parent[d.parent[x]]
-        x = d.parent[x]
+    let cur: u64 = x
+    while d.parent[cur] != cur {
+        d.parent[cur] = d.parent[d.parent[cur]]
+        cur = d.parent[cur]
     }
-    .Some(x)
+    .Some(cur)
 }
 
 /// Merges the sets containing `a` and `b` using union-by-size.
-/// Returns `Some(true)` if merged, `Some(false)` if already connected, or `None` if out of bounds.
+/// Returns `.Some(true)` if merged, `.Some(false)` if already connected, or `.None` if out of bounds.
 pub fn try_union(mut d: Dsu, a: u64, b: u64) -> Option<bool> {
     let root_a: u64 = match try_find(mut d, a) {
         .Some(r) => r,
@@ -76,7 +77,7 @@ pub fn connected(mut d: Dsu, a: u64, b: u64) -> bool {
     }
 }
 
-/// Returns the number of nodes in the component containing `x`, or `None` if out of bounds.
+/// Returns the number of nodes in the component containing `x`, or `.None` if out of bounds.
 pub fn component_size(mut d: Dsu, x: u64) -> Option<u64> {
     match try_find(mut d, x) {
         .Some(root) => .Some(d.size[root]),
