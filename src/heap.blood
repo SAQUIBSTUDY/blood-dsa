@@ -30,7 +30,7 @@ pub fn peek(h: MinHeap) -> Option<i64> {
 /// Inserts `val` into the min-heap in O(log n) time.
 pub fn push(mut h: MinHeap, val: i64) {
     h.data.push(val)
-    let mut idx: u64 = h.data.len() - 1u64
+    let idx: u64 = h.data.len() - 1u64
     while idx > 0u64 {
         let parent: u64 = (idx - 1u64) / 2u64
         if h.data[idx] < h.data[parent] {
@@ -64,7 +64,7 @@ fn sift_down(mut h: MinHeap, mut idx: u64) {
     while true {
         let left: u64 = 2u64 * idx + 1u64
         let right: u64 = 2u64 * idx + 2u64
-        let mut smallest: u64 = idx
+        let smallest: u64 = idx
 
         if left < n && h.data[left] < h.data[smallest] {
             smallest = left
@@ -84,7 +84,7 @@ fn sift_down(mut h: MinHeap, mut idx: u64) {
 }
 
 test "min_heap pushes and pops elements in ascending order" {
-    let mut h = new_min_heap()
+    let h = new_min_heap()
     assert is_empty(h)
     assert pop(mut h) == None
 
@@ -104,11 +104,11 @@ test "min_heap pushes and pops elements in ascending order" {
 
 test "property: popping all items yields non-decreasing order" (seed: u64, mut random: std.Tape) {
     let n: u64 = random.pick(40u64)
-    let mut h = new_min_heap()
+    let h = new_min_heap()
     for _ in 0u64..n {
         push(mut h, (random.pick(200u64) as i64) - 100)
     }
-    let mut prev: i64 = -1000000
+    let prev: i64 = -1000000
     while !is_empty(h) {
         match pop(mut h) {
             .Some(cur) => {
