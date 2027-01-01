@@ -2,7 +2,7 @@ namespace dsa.sorting
 
 /// Returns `true` if `arr` is sorted in non-decreasing order.
 pub fn is_sorted(arr: [i64]) -> bool {
-    let mut i: u64 = 1u64
+    let i: u64 = 1u64
     while i < arr.len() {
         if arr[i - 1u64] > arr[i] {
             return false
@@ -16,8 +16,8 @@ pub fn is_sorted(arr: [i64]) -> bool {
 /// with a single pre-allocated scratch buffer (no per-recursion allocations).
 pub fn merge_sort(arr: [i64]) -> Vec<i64> {
     let n: u64 = arr.len()
-    let mut data: Vec<i64> = []
-    let mut buf: Vec<i64> = []
+    let data: Vec<i64> = []
+    let buf: Vec<i64> = []
 
     for x in arr {
         data.push(x)
@@ -38,9 +38,9 @@ fn merge_sort_rec(mut data: Vec<i64>, mut buf: Vec<i64>, lo: u64, hi: u64) {
     merge_sort_rec(mut data, mut buf, lo, mid)
     merge_sort_rec(mut data, mut buf, mid, hi)
 
-    let mut i: u64 = lo
-    let mut j: u64 = mid
-    let mut k: u64 = lo
+    let i: u64 = lo
+    let j: u64 = mid
+    let k: u64 = lo
 
     while i < mid && j < hi {
         if data[i] <= data[j] {
@@ -65,7 +65,7 @@ fn merge_sort_rec(mut data: Vec<i64>, mut buf: Vec<i64>, lo: u64, hi: u64) {
         k += 1u64
     }
 
-    let mut idx: u64 = lo
+    let idx: u64 = lo
     while idx < hi {
         data[idx] = buf[idx]
         idx += 1u64
@@ -88,9 +88,9 @@ fn quick_sort_rec(mut arr: [i64], lo: u64, hi: u64) {
     let mid: u64 = lo + (hi - lo) / 2u64
     let pivot: i64 = arr[mid]
 
-    let mut lt: u64 = lo
-    let mut i: u64 = lo
-    let mut gt: u64 = hi
+    let lt: u64 = lo
+    let i: u64 = lo
+    let gt: u64 = hi
 
     while i <= gt {
         if arr[i] < pivot {
@@ -125,15 +125,15 @@ test "merge_sort and quick_sort handle edge cases and duplicates" {
     let ms: Vec<i64> = merge_sort([5, 1, 4, 2, 1, 3])
     assert ms == [1, 1, 2, 3, 4, 5]
 
-    let mut qs: Vec<i64> = [4, 2, 4, 1, 4, 3, 2]
+    let qs: Vec<i64> = [4, 2, 4, 1, 4, 3, 2]
     quick_sort(mut qs.as_mut_slice())
     assert qs == [1, 2, 2, 3, 4, 4, 4]
 }
 
 test "property: merge_sort and quick_sort produce identical sorted results" (seed: u64, mut random: std.Tape) {
     let n: u64 = random.pick(50u64)
-    let mut a: Vec<i64> = []
-    let mut b: Vec<i64> = []
+    let a: Vec<i64> = []
+    let b: Vec<i64> = []
     for _ in 0u64..n {
         let val: i64 = (random.pick(40u64) as i64) - 20
         a.push(val)
@@ -147,3 +147,4 @@ test "property: merge_sort and quick_sort produce identical sorted results" (see
     assert is_sorted(sorted_a.as_slice())
     assert sorted_a == b
 }
+
