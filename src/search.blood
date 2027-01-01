@@ -1,0 +1,88 @@
+namespace dsa.search
+
+/// Searches a sorted `Vec<i64>` for `target`.
+/// Returns `Some(index)` if found, or `None` if absent.
+pub fn binary_search(arr: Vec<i64>, target: i64) -> Option<u64> {
+    let mut low: u64 = 0
+    let mut high: u64 = arr.len()
+
+    while low < high {
+        let mid: u64 = low + (high - low) / 2
+        let val: i64 = arr[mid]
+
+        if val == target {
+            return Some(mid)
+        } else if val < target {
+            low = mid + 1
+        } else {
+            high = mid
+        }
+    }
+
+    None
+}
+
+/// Returns the smallest index `i` such that `arr[i] >= target` (or `arr.len()` if none).
+pub fn lower_bound(arr: Vec<i64>, target: i64) -> u64 {
+    let mut low: u64 = 0
+    let mut high: u64 = arr.len()
+
+    while low < high {
+        let mid: u64 = low + (high - low) / 2
+        if arr[mid] < target {
+            low = mid + 1
+        } else {
+            high = mid
+        }
+    }
+
+    low
+}
+
+/// Returns the smallest index `i` such that `arr[i] > target` (or `arr.len()` if none).
+pub fn upper_bound(arr: Vec<i64>, target: i64) -> u64 {
+    let mut low: u64 = 0
+    let mut high: u64 = arr.len()
+
+    while low < high {
+        let mid: u64 = low + (high - low) / 2
+        if arr[mid] <= target {
+            low = mid + 1
+        } else {
+            high = mid
+        }
+    }
+
+    low
+}
+
+test "binary_search finds elements and handles edge cases" {
+    let empty: Vec<i64> = []
+    assert binary_search(empty, 5) == None
+
+    let nums: Vec<i64> = [10, 20, 30, 40, 50]
+    assert binary_search(nums, 10) == Some(0)
+    assert binary_search(nums, 30) == Some(2)
+    assert binary_search(nums, 50) == Some(4)
+    assert binary_search(nums, 25) == None
+}
+
+test "lower_bound and upper_bound handle duplicates" {
+    let nums: Vec<i64> = [1, 2, 2, 2, 5, 8]
+    assert lower_bound(nums, 2) == 1
+    assert upper_bound(nums, 2) == 4
+    assert lower_bound(nums, 0) == 0
+    assert upper_bound(nums, 10) == 6
+}
+
+test "property: lower_bound is always <= upper_bound" (seed: u64, mut random: std.Tape) {
+    let n = random.pick(50)
+    let mut arr: Vec<i64> = []
+    let mut cur: i64 = 0
+    for _ in 0..n {
+        cur = cur + (random.pick(5) as i64)
+        arr.push(cur)
+    }
+    let target: i64 = random.pick(100) as i64
+    assert lower_bound(arr, target) <= upper_bound(arr, target)
+}
