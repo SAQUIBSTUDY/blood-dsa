@@ -7,7 +7,7 @@ pub struct FenwickTree {
 
 /// Initializes a zeroed Fenwick Tree for `n` elements (0-indexed API).
 pub fn new_fenwick(n: u64) -> FenwickTree {
-    let mut tree: Vec<i64> = []
+    let tree: Vec<i64> = []
     for _ in 0u64..(n + 1u64) {
         tree.push(0)
     }
@@ -19,7 +19,7 @@ pub fn add(mut ft: FenwickTree, idx: u64, delta: i64) -> bool {
     if idx >= ft.size {
         return false
     }
-    let mut i: u64 = idx + 1u64
+    let i: u64 = idx + 1u64
     while i <= ft.size {
         ft.tree[i] += delta
         i += i & (0u64.wrapping_sub(i))
@@ -32,8 +32,8 @@ pub fn prefix_sum(ft: FenwickTree, right: u64) -> Option<i64> {
     if right > ft.size {
         return None
     }
-    let mut sum: i64 = 0
-    let mut i: u64 = right
+    let sum: i64 = 0
+    let i: u64 = right
     while i > 0u64 {
         sum += ft.tree[i]
         i -= i & (0u64.wrapping_sub(i))
@@ -56,7 +56,7 @@ pub fn range_sum(ft: FenwickTree, left: u64, right: u64) -> Option<i64> {
 }
 
 test "fenwick_tree supports O(log n) updates and range sum queries" {
-    let mut ft = new_fenwick(5u64)
+    let ft = new_fenwick(5u64)
     assert add(mut ft, 0u64, 10) == true
     assert add(mut ft, 2u64, 25) == true
     assert add(mut ft, 4u64, 5) == true
@@ -67,3 +67,5 @@ test "fenwick_tree supports O(log n) updates and range sum queries" {
     assert add(mut ft, 2u64, -10) == true
     assert range_sum(ft, 0u64, 5u64) == Some(30)
 }
+
+
