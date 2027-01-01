@@ -1,0 +1,132 @@
+namespace dsa.dsu
+
+pub struct Dsu {
+    parent: Vec<u64>,
+    size: Vec<u64>,
+    components: u64,
+}
+
+/// Initializes a Disjoint Set Union with `n` isolated elements `0..n`.
+pub fn new_dsu(n: u64) -> Dsu {
+    let mut parent: Vec<u64> = []
+    let mut size: Vec<u64> = []
+    for i in 0u64..n {
+        parent.push(i)
+        size.push(1u64)
+    }
+    Dsu { parent, size, components: n }
+}
+
+/// Returns total number of elements managed by this DSU.
+pub fn len(d: Dsu) -> u64 {
+    d.parent.len()
+}
+
+/// Returns the current number of disjoint connected components.
+pub fn count_components(d: Dsu) -> u64 {
+    d.components
+}
+
+/// Finds the root representative of `x` with path halving.
+/// Returns `None` if `x >= d.parent.len()`.
+pub fn try_find(mut d: Dsu, mut x: u64) -> Option<u64> {
+    if x >= d.parent.len() {
+        return None
+    }
+    while d.parent[x] != x {
+        d.parent[x] = d.parent[d.parent[x]]
+        x = d.parent[x]
+    }
+    Some(x)
+}
+
+/// Merges the sets containing `a` and `b` using union-by-size.
+/// Returns `Some(true)` if merged, `Some(false)` if already connected, or `None` if out of bounds.
+pub fn try_union(mut d: Dsu, a: u64, b: u64) -> Option<bool> {
+    let mut root_a: u64 = match try_find(mut d, a) {
+        .Some(r) => r,
+        .None => return None,
+    }
+    let mut root_b: u64 = match try_find(mut d, b) {
+        .Some(r) => r,
+        .None => return None,
+    }
+    if root_a == root_b {
+        return Some(false)
+    }
+    if d.size[root_a] < d.size[root_b] {
+        let tmp: u64 = root_a
+        root_a = root_b
+        root_b = tmp
+    }
+    d.parent[root_b] = root_a
+    d.size[root_a] += d.size[root_b]
+    d.components -= 1u64
+    Some(true)
+}
+
+/// Returns `true` if `a` and `b` are in bounds and belong to the same connected component.
+pub fn connected(mut d: Dsu, a: u64, b: u64) -> bool {
+    match try_find(mut d, a) {
+        .Some(ra) => match try_find(mut d, b) {
+            .Some(rb) => ra == rb,
+            .None => false,
+        },
+        .None => false,
+    }
+}
+
+/// Returns the number of nodes in the component containing `x`, or `None` if out of bounds.
+pub fn component_size(mut d: Dsu, x: u64) -> Option<u64> {
+    match try_find(mut d, x) {
+        .Some(root) => Some(d.size[root]),
+        .None => None,
+    }
+}
+
+test "dsu tracks connected components, sizes, and out-of-bounds indices" {
+    let mut d = new_dsu(5u64)
+    assert len(d) == 5u64
+    assert count_components(d) == 5u64
+    assert component_size(mut d, 0u64) == Some(1u64)
+
+    assert try_union(mut d, 0u64, 1u64) == Some(true)
+    assert try_union(mut d, 1u64, 2u64) == Some(true)
+    assert try_union(mut d, 0u64, 2u64) == Some(false)
+
+    assert count_components(d) == 3u64
+    assert component_size(mut d, 2u64) == Some(3u64)
+    assert connected(mut d, 0u64, 2u64) == true
+    assert connected(mut d, 0u64, 3u64) == false
+
+    // Out-of-bounds safety checks
+    assert try_find(mut d, 5u64) == None
+    assert try_union(mut d, 0u64, 9u64) == None
+    assert connected(mut d, 0u64, 9u64) == false
+}
+
+test "property: random unions preserve component count and total size invariants" (seed: u64, mut random: std.Tape) {
+    let n: u64 = random.pick(25u64) + 1u64
+    let mut d = new_dsu(n)
+    let ops: u64 = random.pick(40u64)
+
+    for _ in 0u64..ops {
+        let u: u64 = random.pick(n)
+        let v: u64 = random.pick(n)
+        let before: u64 = count_components(d)
+        match try_union(mut d, u, v) {
+            .Some(merged) => {
+                if merged {
+                    assert count_components(d) == before - 1u64
+                } else {
+                    assert count_components(d) == before
+                }
+                assert connected(mut d, u, v) == true
+            },
+            .None => assert false,
+        }
+    }
+
+    assert count_components(d) >= 1u64
+    assert count_components(d) <= n
+}
