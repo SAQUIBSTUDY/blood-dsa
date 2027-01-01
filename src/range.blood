@@ -105,7 +105,7 @@ test "property: prefix_sum matches naive summation on all valid subarrays" (seed
         arr.push(random.pick(200u64).to_i64() - 100)
     }
 
-    let ps = build_prefix_sum(arr.as_slice())
+    let ps = build_prefix_sum(arr[0u64..arr.len()])
     let a: u64 = random.pick(n + 1u64)
     let b: u64 = random.pick(n + 1u64)
     let left: u64 = if a <= b { a } else { b }
@@ -120,3 +120,4 @@ test "property: prefix_sum matches naive summation on all valid subarrays" (seed
 
     assert range_sum(ps, left, right) == .Some(expected)
 }
+
