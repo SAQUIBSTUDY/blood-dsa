@@ -1,7 +1,7 @@
 namespace dsa.search
 
 /// Searches a sorted slice `arr` for `target`.
-/// Returns `Some(index)` if found, or `None` if absent.
+/// Returns `.Some(index)` if found, or `.None` if absent.
 pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
     let low: u64 = 0
     let high: u64 = arr.len()
@@ -11,7 +11,7 @@ pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
         let val: i64 = arr[mid]
 
         if val == target {
-            return Some(mid)
+            return .Some(mid)
         } else if val < target {
             low = mid + 1
         } else {
@@ -19,7 +19,7 @@ pub fn binary_search(arr: [i64], target: i64) -> Option<u64> {
         }
     }
 
-    None
+    .None
 }
 
 /// Returns the smallest index `i` such that `arr[i] >= target` (or `arr.len()` if none).
@@ -58,13 +58,13 @@ pub fn upper_bound(arr: [i64], target: i64) -> u64 {
 
 test "binary_search finds elements and handles edge cases" {
     let empty: [i64] = []
-    assert binary_search(empty, 5) == None
+    assert binary_search(empty, 5) == .None
 
     let nums: [i64] = [10, 20, 30, 40, 50]
-    assert binary_search(nums, 10) == Some(0)
-    assert binary_search(nums, 30) == Some(2)
-    assert binary_search(nums, 50) == Some(4)
-    assert binary_search(nums, 25) == None
+    assert binary_search(nums, 10) == .Some(0)
+    assert binary_search(nums, 30) == .Some(2)
+    assert binary_search(nums, 50) == .Some(4)
+    assert binary_search(nums, 25) == .None
 }
 
 test "lower_bound and upper_bound handle duplicates" {
@@ -86,3 +86,4 @@ test "property: lower_bound is always <= upper_bound" (seed: u64, mut random: st
     let target: i64 = random.pick(100u64).to_i64()
     assert lower_bound(arr, target) <= upper_bound(arr, target)
 }
+
