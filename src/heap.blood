@@ -1,0 +1,121 @@
+namespace dsa.heap
+
+pub struct MinHeap {
+    data: Vec<i64>,
+}
+
+/// Creates an empty min-heap.
+pub fn new_min_heap() -> MinHeap {
+    MinHeap { data: [] }
+}
+
+/// Returns the number of elements in the heap.
+pub fn len(h: MinHeap) -> u64 {
+    h.data.len()
+}
+
+/// Returns `true` if the heap contains no elements.
+pub fn is_empty(h: MinHeap) -> bool {
+    h.data.len() == 0u64
+}
+
+/// Returns the smallest element without removing it, or `None` if empty.
+pub fn peek(h: MinHeap) -> Option<i64> {
+    if h.data.len() == 0u64 {
+        return None
+    }
+    Some(h.data[0u64])
+}
+
+/// Inserts `val` into the min-heap in O(log n) time.
+pub fn push(mut h: MinHeap, val: i64) {
+    h.data.push(val)
+    let mut idx: u64 = h.data.len() - 1u64
+    while idx > 0u64 {
+        let parent: u64 = (idx - 1u64) / 2u64
+        if h.data[idx] < h.data[parent] {
+            let tmp: i64 = h.data[idx]
+            h.data[idx] = h.data[parent]
+            h.data[parent] = tmp
+            idx = parent
+        } else {
+            break
+        }
+    }
+}
+
+/// Removes and returns the smallest element in O(log n) time, or `None` if empty.
+pub fn pop(mut h: MinHeap) -> Option<i64> {
+    let n: u64 = h.data.len()
+    if n == 0u64 {
+        return None
+    }
+    let min_val: i64 = h.data[0u64]
+    let last: i64 = h.data.pop() ?? min_val
+    if n > 1u64 {
+        h.data[0u64] = last
+        sift_down(mut h, 0u64)
+    }
+    Some(min_val)
+}
+
+fn sift_down(mut h: MinHeap, mut idx: u64) {
+    let n: u64 = h.data.len()
+    while true {
+        let left: u64 = 2u64 * idx + 1u64
+        let right: u64 = 2u64 * idx + 2u64
+        let mut smallest: u64 = idx
+
+        if left < n && h.data[left] < h.data[smallest] {
+            smallest = left
+        }
+        if right < n && h.data[right] < h.data[smallest] {
+            smallest = right
+        }
+        if smallest != idx {
+            let tmp: i64 = h.data[idx]
+            h.data[idx] = h.data[smallest]
+            h.data[smallest] = tmp
+            idx = smallest
+        } else {
+            break
+        }
+    }
+}
+
+test "min_heap pushes and pops elements in ascending order" {
+    let mut h = new_min_heap()
+    assert is_empty(h)
+    assert pop(mut h) == None
+
+    push(mut h, 30)
+    push(mut h, 10)
+    push(mut h, 20)
+    push(mut h, 5)
+    assert len(h) == 4u64
+    assert peek(h) == Some(5)
+
+    assert pop(mut h) == Some(5)
+    assert pop(mut h) == Some(10)
+    assert pop(mut h) == Some(20)
+    assert pop(mut h) == Some(30)
+    assert pop(mut h) == None
+}
+
+test "property: popping all items yields non-decreasing order" (seed: u64, mut random: std.Tape) {
+    let n: u64 = random.pick(40u64)
+    let mut h = new_min_heap()
+    for _ in 0u64..n {
+        push(mut h, (random.pick(200u64) as i64) - 100)
+    }
+    let mut prev: i64 = -1000000
+    while !is_empty(h) {
+        match pop(mut h) {
+            .Some(cur) => {
+                assert prev <= cur
+                prev = cur
+            },
+            .None => assert false,
+        }
+    }
+}
