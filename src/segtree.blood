@@ -45,7 +45,7 @@ pub fn update(mut st: SegTree, idx: u64, val: i64) -> bool {
 /// Queries sum on half-open interval `[left, right)` in O(log n) time.
 pub fn query(st: SegTree, left: u64, right: u64) -> Option<i64> {
     if left > right || right > st.n {
-        return None
+        return .None
     }
     let res: i64 = 0
     let l: u64 = left + st.n
@@ -63,19 +63,19 @@ pub fn query(st: SegTree, left: u64, right: u64) -> Option<i64> {
         l /= 2u64
         r /= 2u64
     }
-    Some(res)
+    .Some(res)
 }
 
 test "segtree builds, updates, and queries ranges accurately" {
     let st = build_seg_tree([2, 4, 6, 8, 10])
-    assert query(st, 0u64, 5u64) == Some(30)
-    assert query(st, 1u64, 4u64) == Some(18)
-    assert query(st, 2u64, 2u64) == Some(0)
-    assert query(st, 3u64, 6u64) == None
+    assert query(st, 0u64, 5u64) == .Some(30)
+    assert query(st, 1u64, 4u64) == .Some(18)
+    assert query(st, 2u64, 2u64) == .Some(0)
+    assert query(st, 3u64, 6u64) == .None
 
     assert update(mut st, 2u64, 16) == true
-    assert query(st, 0u64, 5u64) == Some(40)
-    assert query(st, 1u64, 4u64) == Some(28)
+    assert query(st, 0u64, 5u64) == .Some(40)
+    assert query(st, 1u64, 4u64) == .Some(28)
     assert update(mut st, 5u64, 99) == false
 }
 
