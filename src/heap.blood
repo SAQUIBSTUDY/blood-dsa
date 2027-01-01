@@ -106,7 +106,7 @@ test "property: popping all items yields non-decreasing order" (seed: u64, mut r
     let n: u64 = random.pick(40u64)
     let h = new_min_heap()
     for _ in 0u64..n {
-        push(mut h, (random.pick(200u64) as i64) - 100)
+       push(mut h, random.pick(200u64).to_i64() - 100)
     }
     let prev: i64 = -1000000
     while !is_empty(h) {
