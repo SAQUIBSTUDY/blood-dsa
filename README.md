@@ -1,20 +1,21 @@
 
 # blood-dsa
 
-Verified, property-tested data structures and algorithms library for the [Blood](https://blood-lang.org) programming language.
+![Blood Test](https://github.com)
+![License: MIT](https://shields.io)
+
+Verified, property-tested data structures and algorithms library for the [Blood](https://blood-lang.org "Blood programming language official website") programming language (`v0.0.30`).
 
 ## Features
-- **Formally Verified & Property-Tested:** Built using Blood's refinement types and property-based testing to prevent out-of-bounds and edge-case bugs.
-- **Zero External Dependencies:** Pure Blood implementation designed for fast compilation and AI-agent legibility.
+- **Property-Tested & Bounds-Safe:** Built with unit tests and `std.Tape` property-based tests to prevent out-of-bounds panics and edge-case bugs.
+- **Zero External Dependencies:** Pure Blood implementation designed for fast incremental compilation and AI-agent legibility.
 
-## Modules
-- [x] **Searching:** Binary Search, Lower Bound, Upper Bound (`src/search.blood`)
-- [x] **Sorting:** Single-Buffer Merge Sort, 3-Way Quick Sort (`src/sorting.blood`)
-- [x] **Range Queries:** 1D Prefix Sums, Difference Array (`src/range.blood`)
-- [x] **Disjoint Sets:** Bounds-Safe Union-Find (`src/dsu.blood`)
-- [x] **Heaps & Trees:** Binary Min-Heap (`src/heap.blood`), Fenwick Tree (`src/fenwick.blood`), Segment Tree (`src/segtree.blood`)
-- [x] **Graphs:** Weighted Adjacency List & Dijkstra (`src/graph.blood`)
-
-
-## License
-MIT
+## Installation
+Add `dsa` to your `package.blood` manifest:
+```blood
+Package {
+    name: "my_app",
+    deps: [
+        Dep { name: "dsa", git: "https://github.com" },
+    ],
+}
