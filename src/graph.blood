@@ -11,7 +11,7 @@ pub struct Graph {
 
 /// Creates a graph with `n` vertices `0..n` and no edges.
 pub fn new_graph(n: u64) -> Graph {
-    let mut adj: Vec<Vec<Edge>> = []
+    let adj: Vec<Vec<Edge>> = []
     for _ in 0u64..n {
         adj.push([])
     }
@@ -36,8 +36,8 @@ pub fn dijkstra(g: Graph, src: u64) -> Option<Vec<Option<i64>>> {
         return None
     }
 
-    let mut dist: Vec<Option<i64>> = []
-    let mut visited: Vec<bool> = []
+    let dist: Vec<Option<i64>> = []
+    let visited: Vec<bool> = []
     for _ in 0u64..n {
         dist.push(None)
         visited.push(false)
@@ -45,8 +45,8 @@ pub fn dijkstra(g: Graph, src: u64) -> Option<Vec<Option<i64>>> {
     dist[src] = Some(0)
 
     for _ in 0u64..n {
-        let mut u_opt: Option<u64> = None
-        let mut best_d: i64 = 0
+        let u_opt: Option<u64> = None
+        let best_d: i64 = 0
 
         for v in 0u64..n {
             if !visited[v] {
@@ -79,7 +79,7 @@ pub fn dijkstra(g: Graph, src: u64) -> Option<Vec<Option<i64>>> {
 }
 
 test "dijkstra finds shortest paths and marks unreachable vertices" {
-    let mut g = new_graph(5u64)
+    let g = new_graph(5u64)
     assert add_directed_edge(mut g, 0u64, 1u64, 4) == true
     assert add_directed_edge(mut g, 0u64, 2u64, 1) == true
     assert add_directed_edge(mut g, 2u64, 1u64, 2) == true
