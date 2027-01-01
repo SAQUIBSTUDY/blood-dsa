@@ -29,31 +29,31 @@ pub fn add_directed_edge(mut g: Graph, u: u64, v: u64, weight: i64) -> bool {
 }
 
 /// Computes shortest path distances from `src` using Dijkstra's algorithm.
-/// Returns `None` if `src` is out of bounds. Unreachable vertices have distance `None`.
+/// Returns `.None` if `src` is out of bounds. Unreachable vertices have distance `.None`.
 pub fn dijkstra(g: Graph, src: u64) -> Option<Vec<Option<i64>>> {
     let n: u64 = g.adj.len()
     if src >= n {
-        return None
+        return .None
     }
 
     let dist: Vec<Option<i64>> = []
     let visited: Vec<bool> = []
     for _ in 0u64..n {
-        dist.push(None)
+        dist.push(.None)
         visited.push(false)
     }
-    dist[src] = Some(0)
+    dist[src] = .Some(0)
 
     for _ in 0u64..n {
-        let u_opt: Option<u64> = None
+        let u_opt: Option<u64> = .None
         let best_d: i64 = 0
 
         for v in 0u64..n {
             if !visited[v] {
                 match dist[v] {
                     .Some(d) => match u_opt {
-                        .None => { u_opt = Some(v); best_d = d },
-                        .Some(_) => if d < best_d { u_opt = Some(v); best_d = d },
+                        .None => { u_opt = .Some(v); best_d = d },
+                        .Some(_) => if d < best_d { u_opt = .Some(v); best_d = d },
                     },
                     .None => {},
                 }
@@ -69,13 +69,13 @@ pub fn dijkstra(g: Graph, src: u64) -> Option<Vec<Option<i64>>> {
         for edge in g.adj[u] {
             let next_d: i64 = best_d + edge.weight
             match dist[edge.to] {
-                .None => { dist[edge.to] = Some(next_d) },
-                .Some(cur_d) => if next_d < cur_d { dist[edge.to] = Some(next_d) },
+                .None => { dist[edge.to] = .Some(next_d) },
+                .Some(cur_d) => if next_d < cur_d { dist[edge.to] = .Some(next_d) },
             }
         }
     }
 
-    Some(dist)
+    .Some(dist)
 }
 
 test "dijkstra finds shortest paths and marks unreachable vertices" {
@@ -89,13 +89,14 @@ test "dijkstra finds shortest paths and marks unreachable vertices" {
 
     match dijkstra(g, 0u64) {
         .Some(d) => {
-            assert d[0u64] == Some(0)
-            assert d[1u64] == Some(3)
-            assert d[2u64] == Some(1)
-            assert d[3u64] == Some(4)
-            assert d[4u64] == None
+            assert d[0u64] == .Some(0)
+            assert d[1u64] == .Some(3)
+            assert d[2u64] == .Some(1)
+            assert d[3u64] == .Some(4)
+            assert d[4u64] == .None
         },
         .None => assert false,
     }
-    assert dijkstra(g, 9u64) == None
+    assert dijkstra(g, 9u64) == .None
 }
+
