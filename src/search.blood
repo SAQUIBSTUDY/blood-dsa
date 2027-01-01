@@ -76,14 +76,13 @@ test "lower_bound and upper_bound handle duplicates" {
 }
 
 test "property: lower_bound is always <= upper_bound" (seed: u64, mut random: std.Tape) {
-    let n = random.pick(50)
+    let n = random.pick(50u64)
     let arr: Vec<i64> = []
     let cur: i64 = 0
-    for _ in 0..n {
-        cur = cur + (random.pick(5) as i64)
+    for _ in 0u64..n {
+        cur = cur + random.pick(5u64).to_i64()
         arr.push(cur)
     }
-    let target: i64 = random.pick(100) as i64
+    let target: i64 = random.pick(100u64).to_i64()
     assert lower_bound(arr, target) <= upper_bound(arr, target)
 }
-
