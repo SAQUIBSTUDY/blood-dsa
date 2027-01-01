@@ -1,0 +1,20 @@
+name: Blood Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blood
+        run: curl -fsSL https://blood-lang.org | sh
+      - name: Run blood test
+        run: |
+          export PATH="$HOME/.blood/bin:$PATH"
+          blood --version
+          blood test
