@@ -135,7 +135,7 @@ test "property: merge_sort and quick_sort produce identical sorted results" (see
     let a: Vec<i64> = []
     let b: Vec<i64> = []
     for _ in 0u64..n {
-        let val: i64 = (random.pick(40u64) as i64) - 20
+        let val: i64 = random.pick(40u64).to_i64() - 20
         a.push(val)
         b.push(val)
     }
